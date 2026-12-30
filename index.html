@@ -7,21 +7,22 @@
   <meta name="theme-color" content="#0c0612">
   <meta name="description" content="Meet Luxfly, the remote-controlled bionic butterfly by Luxtimb. Explore its illuminated wings, flight electronics and handheld controls for weddings and events.">
   <meta property="og:title" content="Luxfly by Luxtimb | The Bionic Butterfly">
-  <meta property="og:description" content="Make your events more memorable with Luxfly.">
+  <meta property="og:description" content="A remote-controlled butterfly that flies by beating its wings. Designed and built by Luxtimb.">
   <meta property="og:image" content="https://vishnubabi.github.io/luxfly/images/wing.jpg">
   <link rel="icon" href="favicon.png">
   <link rel="preload" href="atlas.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="butterfly.js"></script>
-  <script defer src="flight.js"></script>
+  <script defer src="flight.js?v=2"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.7 2c.6 0 1 .4 1.3 1l1.6 4.3c.2.6.1 1.2-.4 1.6l-2 1.8a16 16 0 0 0 6 6l1.8-2a1.5 1.5 0 0 1 1.7-.4L21 16c.6.2 1 .8 1 1.4v3a1.7 1.7 0 0 1-1.8 1.7C10.7 21.5 2.5 13.3 2 3.8A1.7 1.7 0 0 1 3.7 2z"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v20m-8-8 8 8 8-8"/></symbol>
 </svg>
 <a href="#overview" class="skip">Skip to product</a>
@@ -31,11 +32,10 @@
     <a class="brand" href="#home" aria-label="Luxtimb home"><img src="images/logo.png" width="805" height="260" alt="Luxtimb"></a>
     <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Open menu" hidden><span></span><span></span></button>
     <nav id="menu" aria-label="Main">
-      <a href="#overview">Overview</a><a href="#wings">Design</a>
-      <a href="#electronics">Technology</a><a href="#power">Power &amp; Control</a>
+      <a href="#overview">The butterfly</a><a href="#wings">Wings</a>
+      <a href="#electronics">Electronics</a><a href="#power">Controls</a>
     </nav>
-    <a class="btn call" href="tel:+918606661873"><svg aria-hidden="true"><use href="#call"/></svg>Call us</a>
-    
+    <a class="call" href="tel:+918606661873" aria-label="Call Luxtimb on +91 86066 61873"><svg aria-hidden="true"><use href="#call"/></svg><span>+91 86066 61873</span><b>Call us</b></a>
   </div>
 </header>
 
@@ -43,108 +43,128 @@
   <section class="hero wrap" id="home">
     <div class="perch main-perch" aria-hidden="true">
       <img id="specimen" src="atlas.webp" alt="" fetchpriority="high" width="1536" height="1024">
-      <img class="distant one" src="atlas.webp" alt="">
-      <img class="distant two" src="atlas.webp" alt="">
     </div>
     <div class="intro protect">
-      <p class="label">Luxfly <span>/</span> The bionic butterfly</p>
-      <h1>Make your events<br><em>more memorable.</em></h1>
-      <p class="lead">Luxfly brings movement, light and wonder to your event.<br> Designed and built by Luxtimb.</p>
+      <h1>Luxfly</h1>
+      <p class="lead">A bionic butterfly for weddings and live events.</p>
+      <p>It flies by beating its wings. You steer it with a handheld remote.</p>
       <div class="actions">
-        <a class="btn primary" href="tel:+918606661873"><svg aria-hidden="true"><use href="#call"/></svg>Call +91 86066 61873</a>
-        <a class="btn" href="Luxfly_Product_Details.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download details (PDF)</a>
+        <a class="model" href="#overview"><img src="images/wing.jpg" alt="" width="58" height="58">How it works <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="pdf" href="Luxfly_Product_Details.pdf" download>Product PDF <svg aria-hidden="true"><use href="#download"/></svg></a>
       </div>
     </div>
-    <a class="scroll protect" href="#overview"><svg aria-hidden="true"><use href="#arrow"/></svg>Scroll to explore</a>
+    <svg class="trail" aria-hidden="true" viewBox="0 0 1400 245" preserveAspectRatio="none">
+      <path d="M-10 120C165 215 418 217 610 142C779 76 743 12 688 43C610 91 707 205 854 143Q968 90 1040 -65"/>
+    </svg>
   </section>
-
-  <section id="overview" class="wrap story">
-    <div class="perch" aria-hidden="true"></div>
-    <div class="chapter split reverse">
-      <div class="copy protect">
-        <p class="label">01 <span>/</span> Meet Luxfly</p>
-        <h2>Inspired by nature.<br><em>Engineered to fly.</em></h2>
-        <p>Guide a luminous butterfly across the room with a handheld remote. As Luxfly beats its wings, a fine line of light traces each movement.</p>
-        <p>Luxtimb designed this bionic butterfly for weddings, celebrations and live events.</p>
-        <a class="text-link" href="#wings">Explore the wings <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <div class="paper">
+    <section id="overview" class="wrap story">
+      <div class="perch" aria-hidden="true"></div>
+      <div class="anatomy">
+        <div class="copy protect">
+          <h2>What makes <br>Luxfly fly?</h2>
+          <p>Look between the two wings. A small motor in the body drives each wingbeat, pushing air back to move Luxfly forward.</p>
+        </div>
+        <figure class="protect specimen">
+          <div class="annotated">
+            <img src="images/wing.jpg" width="720" height="720" alt="Luxtimb’s gold and pink Luxfly with lit edges, viewed from above">
+            <button data-part="drive" aria-label="Show wing drive" hidden>1</button>
+            <button data-part="ribs" aria-label="Show carbon fibre ribs" hidden>2</button>
+            <button data-part="lights" aria-label="Show edge lights" hidden>3</button>
+          </div>
+          <figcaption>Luxfly, viewed from above</figcaption>
+        </figure>
+        <div class="notes protect">
+          <details id="drive" name="model" open>
+            <summary><span>1</span>Wing drive</summary>
+            <p>A small servo turns back and forth. The mechanism at the base of the wings converts that rotation into an up-and-down stroke.</p>
+          </details>
+          <details id="ribs" name="model">
+            <summary><span>2</span>Carbon fibre ribs</summary>
+            <p>The dark lines running out from the body are carbon fibre rods. They hold the fabric in shape as the wings change direction.</p>
+          </details>
+          <details id="lights" name="model">
+            <summary><span>3</span>Edge lights</summary>
+            <p>Small lights follow the outline of each wing. When the room goes dark, you can still see the wings open and fold.</p>
+          </details>
+        </div>
       </div>
-      <figure class="protect">
-        <div class="photo"><img src="images/wing.jpg" loading="lazy" alt="The actual Luxfly bionic butterfly with golden wings, pink markings and illuminated edges"></div>
-        <figcaption>Luxfly <span>Luxtimb bionic butterfly</span></figcaption>
-      </figure>
-    </div>
-  </section>
+    </section>
 
-  <section id="wings" class="wrap story">
-    <div class="perch" aria-hidden="true"></div>
-    <div class="chapter split">
-      <div class="copy protect">
-        <p class="label">02 <span>/</span> Design &amp; materials</p>
-        <h2>The shape<br><em>of a wing.</em></h2>
-        <p>Follow the veins of a butterfly wing and you’ll see the pattern behind Luxfly’s carbon fibre ribs. They support a fine grid of imported aerospace-grade fabric.</p>
-        <p>The fabric gives the wings strength through repeated flapping. A line of light follows the outer edge so you can see the shape of each wing in flight.</p>
+    <section id="wings" class="wrap story">
+      <div class="perch" aria-hidden="true"></div>
+      <div class="materials protect">
+        <div>
+          <h2>The wing, <br>up close</h2>
+          <p>The ribs follow the proportions of a butterfly’s wing. We stretch imported aerospace-grade fabric over them. Up close, you can see the fine grid that gives the fabric its strength.</p>
+        </div>
+        <figure class="detail">
+          <div class="crop"><img src="images/wing.jpg" loading="lazy" alt="The branching ribs and illuminated edge of the right forewing"></div>
+          <figcaption>Right forewing</figcaption>
+        </figure>
+        <figure class="weave">
+          <img src="images/fabric.jpg" loading="lazy" alt="Close-up of the grid weave in the wing fabric">
+          <figcaption>Fabric weave</figcaption>
+        </figure>
       </div>
-      <figure class="protect">
-        <div class="photo macro"><img src="images/fabric.jpg" loading="lazy" alt="Detail of the finely woven grid in the wing fabric"></div>
-        <figcaption>Wing detail <span>Aerospace-grade fabric</span></figcaption>
-      </figure>
-    </div>
-  </section>
+    </section>
 
-  <section id="electronics" class="wrap story">
-    <div class="perch" aria-hidden="true"></div>
-    <div class="chapter split reverse">
-      <div class="copy protect">
-        <p class="label">03 <span>/</span> Technology</p>
-        <h2>Inside <em>Luxfly.</em></h2>
-        <p>We designed a compact control board to fit inside the butterfly’s body. It brings the wireless module, battery connection and power switch together.</p>
-        <dl>
-          <div><dt>Controller</dt><dd>ESP32-C3</dd></div>
-          <div><dt>Wireless module</dt><dd>ESP32-C3-MINI-1</dd></div>
-          <div><dt>UART pins</dt><dd>RXD, TXD, RTS, CTS</dd></div>
-        </dl>
+    <section id="electronics" class="story">
+      <div class="perch" aria-hidden="true"></div>
+      <div class="board wrap">
+        <div class="copy protect">
+          <h2>Inside the body</h2>
+          <p>At Luxtimb, we designed the control board to fit in the narrow space between the wings. It carries the wireless module, the battery connector and the power switch.</p>
+          <details class="specs">
+            <summary>Board specifications</summary>
+            <dl>
+              <div><dt>Controller</dt><dd>ESP32-C3</dd></div>
+              <div><dt>Wireless module</dt><dd>ESP32-C3-MINI-1</dd></div>
+              <div><dt>UART pins</dt><dd>RXD, TXD, RTS, CTS</dd></div>
+            </dl>
+          </details>
+        </div>
+        <figure class="protect boards">
+          <img src="images/pcb-row.jpg" loading="lazy" alt="A row of Luxtimb control boards before assembly">
+          <img src="images/pcb-board.jpg" loading="lazy" alt="A single assembled Luxfly control board">
+          <figcaption>Our control boards before and after assembly</figcaption>
+        </figure>
       </div>
-      <figure class="protect">
-        <div class="photo pcb"><img src="images/pcb-board.jpg" loading="lazy" alt="Assembled Luxfly control board"><img src="images/pcb-row.jpg" loading="lazy" alt="A production batch of Luxfly boards"></div>
-        <figcaption>Control board <span>Designed by Luxtimb</span></figcaption>
-      </figure>
-    </div>
-  </section>
+    </section>
 
-  <section id="power" class="wrap story">
-    <div class="perch" aria-hidden="true"></div>
-    <div class="chapter">
-      <div class="protect"><p class="label">04 <span>/</span> Power &amp; control</p>
-      <h2>From your hand <em>to the air.</em></h2></div>
-      <div class="parts protect">
-        <article>
-          <div class="photo"><img src="images/controller.jpg" loading="lazy" alt="Black handheld remote controller"></div>
-          <h3>Handheld remote</h3><p>Guide Luxfly’s flight from the ground using the handheld controller.</p>
+    <section id="power" class="wrap story">
+      <div class="perch" aria-hidden="true"></div>
+      <div class="kit protect">
+        <h2>Flying Luxfly</h2>
+        <article class="remote">
+          <img src="images/controller.jpg" loading="lazy" alt="Handheld remote with two thumbsticks">
+          <div><h3>Handheld remote</h3><p>Use the thumbsticks to guide the butterfly while you watch its flight from the ground.</p></div>
         </article>
-        <article>
-          <div class="photo"><img src="images/servo.jpg" loading="lazy" alt="Luxtimb HV servo motor"></div>
-          <h3>Custom HV servo</h3><p>Luxtimb’s customised high-voltage servo drives the wings up and down to generate thrust.</p>
-        </article>
-        <article>
-          <div class="photo"><img src="images/battery.jpg" loading="lazy" alt="Compact 180 mAh battery with connector"></div>
-          <h3>2S LiPo battery</h3><p>A compact 7.4 V lithium polymer battery powers the flight electronics and motor.</p>
-          <p class="spec">180 mAh capacity &nbsp;·&nbsp; 50C discharge</p>
-        </article>
+        <div class="parts">
+          <article>
+            <img src="images/servo.jpg" loading="lazy" alt="Luxtimb’s custom high-voltage wing servo">
+            <div><h3>Wing motor</h3><p>The HV servo sits on the butterfly and drives the wings in response to your controls.</p></div>
+          </article>
+          <article>
+            <img src="images/battery.jpg" loading="lazy" alt="180 mAh two-cell LiPo battery and connector">
+            <div><h3>Flight battery</h3><p>A 2S lithium polymer battery powers the motor and electronics.</p><p class="rating">7.4 V &nbsp; / &nbsp; 180 mAh &nbsp; / &nbsp; 50C</p></div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section id="contact" class="wrap split">
+  <section id="contact" class="wrap">
     <div class="perch" aria-hidden="true"></div>
     <div class="copy protect">
-      <p class="label">Luxfly <span>/</span> Enquiries</p>
-      <h2>Bring Luxfly<br><em>to your event.</em></h2>
-      <p>Call Luxtimb for product details, pricing and orders.</p>
-      <a class="btn primary" href="tel:+918606661873"><svg aria-hidden="true"><use href="#call"/></svg>+91 86066 61873</a>
+      <h2>Talk to Luxtimb</h2>
+      <p>For pricing, orders or questions about flying Luxfly at your venue, call us.</p>
+      <a class="phone" href="tel:+918606661873">+91 86066 61873 <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="pdf" href="Luxfly_Product_Details.pdf" download>Download product details <svg aria-hidden="true"><use href="#download"/></svg></a>
     </div>
   </section>
 </main>
-<footer class="wrap"><span>Luxtimb &nbsp; / &nbsp; Luxfly</span><a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a class="brand" href="#home"><img src="images/logo.png" alt="Luxtimb"></a><a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 <div id="flight" aria-hidden="true"><canvas></canvas></div>
 <button class="motion" hidden aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4v16l13-8z"/></svg></button>
 </body>

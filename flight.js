@@ -11,6 +11,7 @@
   const ease=t=>t*t*(3-2*t);
   const smooth=t=>ease(clamp(t));
   let W,H,topInset,rects,anchors,chapters,end,active,dirty=true;
+  let fullWidth;
   let render,frame=0,paused=false,clock=0,phase=-1,previous=0,lastY=scrollY;
   let pointerX=0,pointerY=0,yaw=0,pitch=0,speed=0;
   document.body.classList.add('enhanced');
@@ -46,12 +47,11 @@
     rects=obstacles.map(box);
     anchors=stops.map(box);
     chapters=links.map(link=>$(link.hash).getBoundingClientRect().top+scrollY);
-    const w=Math.round(Math.min(1550,anchors[0].w*Math.min(devicePixelRatio,1.65)*1.25));
-    if(canvas.width!==w){canvas.width=w;canvas.height=Math.round(w*1.08/1.30)}
+    fullWidth=Math.round(Math.min(1550,anchors[0].w*Math.min(devicePixelRatio,1.65)*1.25));
     dirty=false;
   }
   function setNav(y){
-    const current=Math.max(0,chapters.filter(start=>start<=y+H*.42).length-1);
+    const current=y>end-H*.3 ? -1 : chapters.filter(start=>start<=y+H*.42).length-1;
     if(active!==current){
       links.forEach((link,i)=>i===current?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
       active=current;
@@ -73,7 +73,7 @@
       const t=smooth(y/Math.max(1,start-middle));
       cy=mix(from-y,start-y,t);
       x=mix(first.x,W*.45,smooth((t-.46)/.54));
-      bank=mix(-.31,-.65,t);
+      bank=mix(-.36,-.65,t);
       r=mix(Math.min(first.w*.60,first.h*.72),anchors[1].h*.56,t);
     } else if(y>finish-middle){
       const t=smooth((y+middle-finish)/Math.max(1,end+middle-finish));
@@ -111,8 +111,15 @@
       const dy=Math.abs(y+cy-box.y)-box.h/2;
       radius=Math.min(radius,Math.max(dx-9,(dy-9)*aspect));
     }
+    if(!tiny && x>W*.5) radius=Math.min(radius,Math.max(W-78-x,(H-84-cy)*aspect));
     const opacity=smooth((radius-(tiny?32:21))/30);
     if(!opacity){flight.style.visibility='hidden';return}
+    // Keep small chapter transitions inexpensive without resizing the buffer each frame.
+    const width=radius<135?Math.min(fullWidth,420):fullWidth;
+    if(canvas.width!==width){
+      canvas.width=width;
+      canvas.height=Math.round(width*1.08/1.30);
+    }
     flight.style.visibility='visible';
     flight.style.opacity=opacity;
     flight.style.width=canvas.width+'px';
@@ -123,7 +130,7 @@
     pitch=mix(pitch,pointerY,1-Math.exp(-dt*4));
     render(phase,.44+.17*Math.sin(clock*1.76)+speed*.39,
       path.bank+.052*Math.sin(clock*.93)+yaw*.04,
-      -.23+.12*Math.cos(clock*.82)+yaw*.13,
+      -.29+.12*Math.cos(clock*.82)+yaw*.13,
       .17+pitch*.12+.048*Math.sin(clock));
   }
   function tick(now){
@@ -157,6 +164,33 @@
     motion.title=label;
     invalidate();
   }
+  // Keep the photograph and its keyboard-accessible captions in sync.
+  const pins=all('[data-part]');
+  function markPins(){
+    for(const pin of pins){
+      const panel=document.getElementById(pin.dataset.part);
+      pin.setAttribute('aria-pressed',String(panel.open));
+    }
+  }
+  for(const pin of pins){
+    const panel=document.getElementById(pin.dataset.part);
+    pin.hidden=false;
+    pin.setAttribute('aria-controls',panel.id);
+    pin.onclick=()=>{
+      panel.open=true;
+      markPins();
+      if(panel.getBoundingClientRect().bottom>innerHeight || panel.getBoundingClientRect().top<topInset)
+        panel.scrollIntoView({block:'center'});
+    };
+    panel.addEventListener('toggle',()=>{
+      if(panel.open){
+        for(const other of all('.notes details')) if(other!==panel) other.open=false;
+      }
+      markPins();
+      invalidate();
+    });
+  }
+  markPins();
   function initialise(){
     try{render=window.createButterfly?.(canvas,atlas)}catch(error){console.warn('Using still artwork',error)}
     let saved;
